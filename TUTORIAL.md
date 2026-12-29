@@ -1,90 +1,177 @@
 # Tutorial: make your own 3D ASCII film
 
-You will install the engine, render a donut made of letters, then turn it into something of your own. You write everything by hand and no AI tool is needed. Knowing what a Python variable and a function are is enough for steps 1 to 6. Step 7 adds a little maths, step 8 is optional.
+This guide is for people who have **never written code**. You will copy a few commands, change some words and numbers in a file, and get a video made of your own text.
 
 ![The donut you are about to make](00-first-scene/preview.jpg)
 
-## 1. What you need
+Part 1 gets your first video out. Part 2 makes it yours. Part 3 is extra, for when you want to go deeper.
 
-- A computer with a graphics card that supports OpenGL 3.3. Integrated graphics are enough for the donut.
-- [Python](https://www.python.org/downloads/) 3.10 or newer. On Windows, tick **Add python.exe to PATH** in the installer.
-- A text editor. [VS Code](https://code.visualstudio.com/) is a good free one, Notepad works too.
+---
 
-You do not need Blender, a video editor or a separate copy of ffmpeg. This has been tested on Windows 11 only.
+# Part 1: your first video
 
-## 2. Get the files
+The steps are written for Windows, where this was tested. On a Mac or Linux the idea is the same, but it is untested there.
 
-On the [GitHub page](https://github.com/ArtLMT/3d-ascii), press **Code**, then **Download ZIP**, and unzip it. If you use Git:
+## Step 1. Install Python
 
-```
-git clone https://github.com/ArtLMT/3d-ascii.git
-```
+Python is the free program that runs this project. You install it once.
 
-Open a terminal **in the folder that contains `engine.py`**. On Windows, open that folder in File Explorer, click the address bar, type `powershell` and press Enter.
+1. Go to [python.org/downloads](https://www.python.org/downloads/) and press the download button.
+2. Open the file you downloaded.
+3. If you see a box called **Add python.exe to PATH**, tick it. It lets your computer find Python later.
+4. Follow the installer to the end.
 
-## 3. Install
+## Step 2. Download this project
+
+1. Open the [project page](https://github.com/ArtLMT/3d-ascii).
+2. Press the green **Code** button, then **Download ZIP**.
+3. Find the ZIP in your Downloads folder, right-click it and choose **Extract All**.
+4. Open the extracted folder. If there is only one folder inside, open that one too. Stop when you see a file called `engine` or `engine.py`.
+
+Keep this window open. This is the **project folder**, and you will need it again.
+
+## Step 3. Open the command window
+
+A command window is a place where you type an instruction and press Enter, instead of clicking a button.
+
+1. In the project folder window, click the address bar at the top, where the folder's name is.
+2. Type `powershell` and press Enter.
+
+A window with text opens. It is already looking at the right folder. To use a command from this guide, copy it, right-click inside that window to paste, and press Enter.
+
+## Step 4. Install the extra pieces
+
+Paste this and press Enter:
 
 ```
 python -m pip install -r requirements.txt
 ```
 
-This installs four libraries: `numpy` for the maths, `moderngl` to talk to the graphics card, `Pillow` for fonts and images, and `imageio-ffmpeg` to write the video.
+It downloads four free add-ons that draw the letters and save the video. Lots of text scrolls past, which is normal. Wait until you can type again. You only do this once.
 
-If Windows says `python` is not found, use `py` instead of `python` in every command here. On macOS and Linux it is usually `python3`.
+**It says python was not found?** Type `py` instead of `python`, here and in every other command.
 
-## 4. Render the first scene
+## Step 5. Make a picture
 
 ```
 python engine.py 00-first-scene still 5.2
 ```
 
-Open `00-first-scene/out/film-still.png`. That is the frame at 5.2 seconds. There are four commands, from fastest to slowest:
+This means: take the scene `00-first-scene` and make one still picture of second 5.2.
 
-| Command | What you get, in the `out` folder |
+In the project folder, open `00-first-scene`, then `out`, then `film-still.png`. You should see a donut made of letters. If you do, everything works.
+
+## Step 6. Make the video
+
+```
+python engine.py 00-first-scene
+```
+
+Numbers count up while it works, for example `150/540`. That is 150 pictures done out of 540. When it finishes, open `film.mp4` in the same `out` folder.
+
+That is your first film.
+
+---
+
+# Part 2: make it yours
+
+## Step 7. Make your own copy
+
+In the project folder, copy the folder `00-first-scene`, paste it in the same place, and rename the copy to `my-scene`. If you break something, delete `my-scene` and copy it again. You cannot damage the original.
+
+## Step 8. Open the settings
+
+1. Open the `my-scene` folder.
+2. Right-click `film.py`, choose **Open with**, then **Notepad**. Do not double-click it, because that tries to run the file instead of opening it.
+
+Near the top you will find the settings:
+
+```python
+TEXT = ''
+SHAPE = 'donut'
+TOP_COLOUR = (1.0, .30, .55)
+BOTTOM_COLOUR = (.85, .50, .20)
+
+DURATION = 9.0
+LETTER = .10
+ARRIVE = 3.5
+LEAVE = 7.0
+```
+
+The name on the left stays as it is. You change what is on the right of the `=`. Anything after a `#` is a note for you, and the computer ignores it.
+
+You can ignore everything below the settings.
+
+## Step 9. Write your own words
+
+Put your words between the two quote marks:
+
+```python
+TEXT = 'HAPPY*BIRTHDAY*ANNA*'
+```
+
+Save the file with Ctrl+S. Go back to the command window and paste:
+
+```
+python engine.py my-scene still 5.2
+```
+
+Open `my-scene`, then `out`, then `film-still.png`. The donut is now written with your words, repeated until it is covered.
+
+- Spaces are left out, so put a `*` or a `-` between words.
+- Use plain English letters, numbers and symbols. Accents and emoji are skipped.
+- Do not use a `'` inside your words. The computer would think the text ends there.
+
+This is how you will always work: **change one thing, save, make a picture, look.**
+
+## Step 10. Change the shape
+
+Choose one of these three, and keep the quote marks:
+
+```python
+SHAPE = 'donut'
+SHAPE = 'ball'
+SHAPE = 'vase'
+```
+
+The file must have only one `SHAPE` line, so change the word instead of adding a line.
+
+## Step 11. Change the colours
+
+A colour is three numbers: how much **red**, **green** and **blue** light to mix. 0 is none and 1 is full.
+
+| Colour | Write |
 |---|---|
-| `python engine.py 00-first-scene still 5.2` | One full-size frame: `film-still.png` |
-| `python engine.py 00-first-scene motion 1` | Eight frames, 0.1 s apart, from second 1: `film-motion.jpg` |
-| `python engine.py 00-first-scene check` | The whole film on one sheet: `film-check.jpg` |
-| `python engine.py 00-first-scene` | The video: `film.mp4` |
+| Red | `(1.0, .15, .10)` |
+| Orange | `(1.0, .50, .10)` |
+| Yellow | `(1.0, .85, .20)` |
+| Green | `(.25, 1.0, .35)` |
+| Blue | `(.30, .60, 1.0)` |
+| Purple | `(.65, .35, 1.0)` |
+| White | `(1.0, 1.0, 1.0)` |
 
-Work with `still` and `check`. Render the video when you are happy with them. Every run replaces the previous file of the same name.
+`.30` is the same as 0.30. Use a dot, not a comma, for the decimal: the commas separate the three numbers. For a single colour, give `TOP_COLOUR` and `BOTTOM_COLOUR` the same numbers.
 
-## 5. Make a copy and change numbers
+## Step 12. Change the timing
 
-Copy the folder `00-first-scene` and call the copy `my-scene`. Open `my-scene/film.py`. Change one thing, save, then run:
+All times are in seconds.
+
+| Setting | What it does | Try |
+|---|---|---|
+| `DURATION` | Length of the video | `6.0` for a shorter one |
+| `LETTER` | Size of the letters | `.20` for bigger letters |
+| `ARRIVE` | How long the letters take to set off, from first to last | `1.0` to build the shape quickly |
+| `LEAVE` | The second when the letters fly away | `99` so that they never leave |
+
+A single picture cannot show timing. This command puts 16 moments of the film on one sheet, saved as `film-check.jpg` in `out`:
 
 ```
 python engine.py my-scene check
 ```
 
-Section 1 of the file holds the easy ones:
+## Step 13. Move the camera
 
-| Change | Try | What happens |
-|---|---|---|
-| `LETTER = .10` | `.20` | Fewer, bigger letters |
-| `ARRIVE = 3.5` | `1.0` | The donut builds much faster |
-| `LEAVE = 7.0` | `99` | The letters never let go |
-| `DURATION = 9.0` | `6.0` | A shorter film |
-
-**Colour.** In `colour(p)`, the two groups of three numbers are red, green and blue. `(1.0, .30, .55)` is the pink icing. Change it to `(.30, .80, 1.0)` for blue. Numbers above 1 glow more.
-
-**Text.** The letters come from the source code of the scene. To use your own words, find this line in `make`:
-
-```python
-source = Path(__file__).read_text(encoding='utf-8')
-```
-
-and replace it with:
-
-```python
-source = 'HELLO*WORLD*'
-```
-
-The text repeats until the shape is covered. Spaces are removed, and only plain keyboard characters are drawn: no accents and no emoji.
-
-## 6. Move the camera
-
-The camera follows the table `KEYS`. Each row is one moment, and the engine moves smoothly from row to row.
+Below the timing is a table called `KEYS`. Imagine walking around the shape with a camera. Each row says where you stand at one moment, and the computer walks smoothly from one row to the next.
 
 ```python
 #        time  distance  height  angle  roll
@@ -92,109 +179,99 @@ KEYS = [(0.0,  17.0,     20,     -50,   -8),
         (3.5,  13.0,     34,     -10,    4),
 ```
 
-- **time**: seconds. Rows must be in order, and the last one should match `DURATION`.
-- **distance**: how far away the camera is. Smaller is closer. The donut is about 6 units wide.
-- **height**: degrees above the horizon. 0 looks from the side, 80 almost straight down.
-- **angle**: degrees around the shape. 360 is a full circle.
-- **roll**: tilts the picture.
+- **time**: the second when the camera is there. Each row must be later than the one above it.
+- **distance**: how far away you stand. Smaller is closer. Stay above 5 so that you do not walk into the shape.
+- **height**: 0 looks from the side, 80 looks almost straight down.
+- **angle**: where you stand around the shape. Going from 0 to 360 is one full circle.
+- **roll**: how much you tilt the camera. 0 is level.
 
-Keep every distance above 4 here, or the camera ends up inside the donut.
+Change the numbers only. Keep every bracket and comma.
 
-## 7. Make your own shape
+## Step 14. Add music
 
-A shape is one function. It gets two numbers from 0 to 1 and returns a point in space:
+1. You need a sound file in the **WAV** format. Renaming an MP3 does not turn it into a WAV. The free program [Audacity](https://www.audacityteam.org/) can open an MP3 and export it as WAV.
+2. Name it `film.wav` and put it in `my-scene`, inside `out`.
 
-- `u` goes once around a line of text.
-- `v` goes from the lowest line to the highest.
-- The point is `[x, y, z]`: x is right, y is up, z is towards you.
+If Windows hides file endings, you will only see `film`. That is fine. Use music that you made or have permission to use.
 
-Everything else is worked out for you: how many letters fit, which way each one faces and when it flies in.
+## Step 15. Make the final video
 
-A ball. Replace the whole `shape` function with this:
-
-```python
-def shape(u, v):
-    a, b = 2 * np.pi * u, np.pi * (v - .5)
-    r = 2.6 * np.cos(b)
-    return np.stack([r * np.sin(a), 2.6 * np.sin(b), r * np.cos(a)], axis=-1)
+```
+python engine.py my-scene
 ```
 
-A vase:
+Your film is `my-scene/out/film.mp4`. It is upright and ready for a phone: 1080 by 1920, 60 frames per second. The next run replaces it, so copy the ones you want to keep to another place.
+
+---
+
+# When something goes wrong
+
+Errors look scary, but usually only the **last line** matters.
+
+| What you see | What it means | What to do |
+|---|---|---|
+| `python` is not recognized, or was not found | The computer cannot find Python | Use `py` instead of `python`. If that fails too, install Python again and tick **Add python.exe to PATH** |
+| `can't open file` ... `engine.py` | The command window is in the wrong folder | Close it and repeat step 3 from the folder that has `engine.py` |
+| `No module named` ... | The extra pieces are missing | Repeat step 4 |
+| `No scene at` ... | There is no scene folder with that name | Check the spelling. The folder must be next to `engine.py` |
+| `SyntaxError` | A quote mark, comma or bracket is missing | The message shows the line. Compare it with the original in `00-first-scene` |
+| `KeyError` with the name of a shape | That shape does not exist | Use `'donut'`, `'ball'` or `'vase'`, in small letters |
+| `IndexError: index 0 is out of bounds` | `TEXT` has no letters the engine can draw | Add some plain English letters |
+| The picture is black | The letters have not arrived, or have already left | Use a second between `ARRIVE` and `LEAVE`, such as 5.2 |
+| `ffmpeg failed`, `Broken pipe` or `Invalid argument` while making the video | The old video may still be open | Close your video player and try again |
+| An error about OpenGL or a context | The graphics driver is too old | Update it from the website of your computer or graphics card maker |
+
+Still stuck? Copy the command and the whole error message, and open an issue on the [Issues page](https://github.com/ArtLMT/3d-ascii/issues). You need a free GitHub account.
+
+To start over, delete `my-scene` and go back to step 7.
+
+---
+
+# Part 3: going deeper
+
+You can stop here and keep making films with Part 2. This part changes the code itself, still in small steps.
+
+## Make a new shape
+
+Find `def vase(u, v):` in your `film.py`. `def` starts a recipe, and this recipe builds a vase:
 
 ```python
-def shape(u, v):
+def vase(u, v):
     a = 2 * np.pi * u
     r = 1.3 + .6 * np.sin(5 * v)
     return np.stack([r * np.sin(a), 5 * (v - .5), r * np.cos(a)], axis=-1)
 ```
 
-In the vase, `r` is the radius at each height. Change that one line and you get a bottle, a bell or a rocket. Any shape you could turn on a potter's wheel works this way.
+Think of a potter's wheel. `v` is how high up you are, from 0 at the bottom to 1 at the top. `r` is how wide the clay is at that height. The other lines spin it round.
 
-Two rules:
+So you only need to change the `r` line. Set `SHAPE = 'vase'`, then try one of these. Keep the four spaces at the start of the line, because Python needs them.
 
-- Use `np.sin` and `np.cos`, not `math.sin`. The function receives thousands of numbers at once.
-- If the letters come out mirrored, or the shape is dark, it is inside out. Replace `u` with `1 - u`.
-
-The colours still follow the wavy icing line. For a single colour, make `colour` return `np.tile((.30, .80, 1.0), (len(p), 1))`.
-
-## 8. Change how the letters fly
-
-`VERT` in section 4 is a shader: a small program that the graphics card runs once for each corner of each letter, on every frame. It is written in GLSL, which looks like C. You can go a long way by editing these lines:
-
-| Line | Meaning | Try |
-|---|---|---|
-| `(t-start)/2.` | The flight takes 2 seconds | `/4.` for a slower flight. Also change `start-2.` to `start-4.` and `step(2.,` to `step(4.,` in the light |
-| `turn=2.5*(1.-e)` | How far a letter circles on its way in | `0.*(1.-e)` for a straight line |
-| `1.+2.5*(1.-e)` | How far out it starts | `1.+8.*(1.-e)` |
-| `gone*gone*(1.+3.*rand)` | How fast letters leave | `gone*gone*12.` |
-
-In GLSL, write `2.` and not `2` when you mean a decimal number. When there is a mistake, the error message names the line, counted from the start of `VERT`.
-
-## 9. Add music
-
-Save your sound as a WAV file at `my-scene/out/film.wav`. The next time you render the video, the engine adds it. The sound is cut at `DURATION`. Use music that you made or are allowed to use.
-
-`01-black-hole/score.py` shows how to build a soundtrack with nothing but Python.
-
-## 10. How a scene fits together
-
-The engine looks for a `film.py` in the folder you name. That file needs two things:
-
-```python
-DURATION = 9.0            # seconds
-
-def make(engine):         # runs once: prepare the letters
-    ...
-    def draw(t):          # runs for every frame: draw the scene at second t
-        ...
-    return draw
-```
-
-The parts of `engine.py` you will use:
-
-| Name | What it does |
+| Shape | The `r` line |
 |---|---|
-| `engine.glyphs(VERT, FRAG, columns)` | Sends the letters to the graphics card, one row per letter. The names in `columns` become the `in` variables of the shader. Returns the program, the letters and their count |
-| `text_ids(count, source)` | Turns text into character numbers |
-| `spline(KEYS, t)` | Reads a table like `KEYS` at second `t`, smoothly |
-| `engine.glow` | Strength of the glow. Set it in `make`, 1.0 is normal |
-| `W`, `H` | Frame size, 1080 and 1920 |
+| A cone, like a party hat | `r = 2.0 * (1 - v) + .02` |
+| A tube | `r = 1.3 + 0 * v` |
+| An hourglass | `r = .4 + 6 * (v - .5) ** 2` |
+| A stack of rings | `r = 1.4 + .3 * np.sin(30 * v)` |
 
-When the donut makes sense, read `01-black-hole/film.py`, then `02-nokia/film.py`. The second one tells a whole story with about 900,000 characters.
+`*` means multiply and `**` means "to the power of". `np.sin` makes a smooth wave: a bigger number inside gives more waves, and the number in front makes them deeper.
 
-## When something goes wrong
+## How the file is organised
 
-| Message or problem | What to do |
+| Section in `film.py` | What it does |
 |---|---|
-| `python is not recognized` | Use `py`, or reinstall Python with **Add python.exe to PATH** ticked |
-| `can't open file ... engine.py` | The terminal is in the wrong folder. Go to the one that contains `engine.py` |
-| `No module named moderngl` | Run step 3 again, with the same `python` or `py` you use to render |
-| `No scene at ...` | Check the spelling of the folder, and that it has a `film.py` |
-| `No monospace font found` | Install one of the fonts named in the message, such as DejaVu Sans Mono |
-| An error about creating a context, or the OpenGL version | Update the graphics driver. Remote desktops and virtual machines often have no OpenGL 3.3 |
-| A `KeyError` with the name of a shader variable | The shader does not use that variable, so it was removed. Use it, or delete the line that sets it |
-| The picture is black | Look at `check` first. The letters may not have arrived yet, or the camera may be inside the shape |
-| `ffmpeg failed`, or the video cannot be written | Close the video player that has the old file open, then render again |
-| Rendering is slow | Raise `LETTER`, and use `still` while you work |
+| 1. Settings | What you changed in Part 2 |
+| 2. The shapes | Where the surface is, and its colours |
+| 3. Cover the shape with text | Works out where each letter sits |
+| 4. What the graphics card does | Moves and lights each letter. It is written in GLSL, a language for graphics cards |
+| 5. Put it together | Places the camera and draws each frame |
 
-Stuck? Open an issue on GitHub with the command you ran and the full error message.
+## For programmers
+
+A scene is a folder with a `film.py` that has a `DURATION` and a function `make(engine)`. `make` runs once and returns `draw(t)`, which runs for every frame.
+
+- `engine.glyphs(VERT, FRAG, columns)` uploads one row per letter. The names in `columns` become the `in` variables of the vertex shader.
+- `text_ids(count, source)` turns text into character numbers.
+- `spline(KEYS, t)` reads a table such as `KEYS` smoothly at second `t`.
+- `engine.glow` sets the strength of the glow. 1.0 is normal.
+
+`python engine.py my-scene motion 1` saves eight frames, 0.1 s apart, which helps when you change how letters fly. After the donut, read `01-black-hole`, then `02-nokia`.

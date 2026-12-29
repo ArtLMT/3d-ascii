@@ -1,6 +1,6 @@
-"""Your first scene: a donut wrapped in its own source code. TUTORIAL.md walks through this file.
+"""Your first scene: a shape wrapped in text. TUTORIAL.md explains it step by step.
 
- 0-4   Letters fly in and wrap themselves round the donut, bottom row first.
+ 0-4   Letters fly in and wrap themselves round the shape, bottom row first.
  4-7   The camera comes close and drifts past the text.
  7-9   The letters let go.
 """
@@ -11,12 +11,17 @@ import numpy as np
 
 from engine import H, W, spline, text_ids
 
-# ---- 1. Numbers to play with ------------------------------------------------------------
+# ---- 1. Settings: change what is on the right of each = ---------------------------------
 
-DURATION = 9.0
+TEXT = ''                         # your words, between the quotes; empty means the code of this file
+SHAPE = 'donut'                   # 'donut', 'ball' or 'vase'
+TOP_COLOUR = (1.0, .30, .55)      # red, green, blue, from 0 to 1
+BOTTOM_COLOUR = (.85, .50, .20)
+
+DURATION = 9.0          # length of the film in seconds
 LETTER = .10            # height of one letter; smaller means more letters
 ARRIVE = 3.5            # seconds between the first and the last letter setting off
-LEAVE = 7.0             # when the letters let go
+LEAVE = 7.0             # the second when the letters let go
 
 #        time  distance  height  angle  roll      (height, angle and roll in degrees)
 KEYS = [(0.0,  17.0,     20,     -50,   -8),
@@ -26,20 +31,36 @@ KEYS = [(0.0,  17.0,     20,     -50,   -8),
         (9.0,  15.0,     30,     100,   -5)]
 
 
-# ---- 2. The shape -----------------------------------------------------------------------
+# ---- 2. The shapes ----------------------------------------------------------------------
+# Each one turns u and v into points in space. u goes once round a line of text and v goes
+# from line to line, both from 0 to 1. A point is x (right), y (up), z (towards you).
 
-def shape(u, v):
-    """A point on the surface. u goes once round a line of text, v goes from line to line. Both run from 0 to 1."""
+def donut(u, v):
     a, b = 2 * np.pi * u, 2 * np.pi * v
     r = 2.0 + .9 * np.cos(b)
     return np.stack([r * np.sin(a), .9 * np.sin(b), r * np.cos(a)], axis=-1)
 
 
+def ball(u, v):
+    a, b = 2 * np.pi * u, np.pi * (v - .5)
+    r = 2.6 * np.cos(b)
+    return np.stack([r * np.sin(a), 2.6 * np.sin(b), r * np.cos(a)], axis=-1)
+
+
+def vase(u, v):
+    a = 2 * np.pi * u
+    r = 1.3 + .6 * np.sin(5 * v)
+    return np.stack([r * np.sin(a), 5 * (v - .5), r * np.cos(a)], axis=-1)
+
+
+shape = {'donut': donut, 'ball': ball, 'vase': vase}[SHAPE]
+
+
 def colour(p):
-    """Red, green, blue for each point. Values above 1 glow."""
+    """The top colour runs down over the bottom one in waves, like icing."""
     a = np.arctan2(p[:, 0], p[:, 2])
-    icing = p[:, 1] > .12 + .16 * np.sin(a * 7)
-    return np.where(icing[:, None], (1.0, .30, .55), (.85, .50, .20))
+    top = p[:, 1] > .12 + .16 * np.sin(a * 7)
+    return np.where(top[:, None], TOP_COLOUR, BOTTOM_COLOUR)
 
 
 # ---- 3. Cover the shape with text ---------------------------------------------------------
@@ -115,7 +136,7 @@ void main(){
 
 def make(engine):
     """Runs once. Returns draw(t), which the engine calls for every frame."""
-    source = Path(__file__).read_text(encoding='utf-8')
+    source = TEXT or Path(__file__).read_text(encoding='utf-8')
     program, letters, count = engine.glyphs(VERT, FRAG, wrap(source))
     print(count, 'letters')
 
