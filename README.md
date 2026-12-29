@@ -6,7 +6,7 @@ Vertical short films where every character is a real particle in 3D space. There
 |---|---|---|
 | [01-black-hole](01-black-hole) | A black hole assembled from its own code, then a planet falls in | 30 s |
 
-![A black hole made of code, ringed by the bent image of a blue planet](01-black-hole/preview.jpg)
+![A black hole made of lines of code](01-black-hole/preview.jpg)
 
 ## Run it
 
