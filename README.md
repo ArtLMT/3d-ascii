@@ -5,12 +5,17 @@ Vertical short films where every character is a real particle in 3D space. There
 | Episode | | Length |
 |---|---|---|
 | [01-black-hole](01-black-hole) | A black hole assembled from its own code, then a planet falls in | 30 s |
+| [02-nokia](02-nokia) | Two Earths collide with a phone in between | 30 s, no soundtrack yet |
+
+**New here? Start with the [tutorial](TUTORIAL.md).** It goes from installing Python to a scene of your own, step by step. You write everything by hand and no AI tool is needed.
 
 ![A black hole made of lines of code](01-black-hole/preview.jpg)
 
+![Two Earths made of text stopped by a phone](02-nokia/preview.jpg)
+
 ## Run it
 
-You need Python 3.10 or newer and a graphics card with OpenGL 3.3. Integrated graphics are enough.
+You need Python 3.10 or newer and a graphics card with OpenGL 3.3. Integrated graphics are enough for the tutorial scene. `02-nokia` draws about 900,000 characters and is much heavier.
 
 ```
 pip install -r requirements.txt
@@ -32,12 +37,14 @@ Tested on Windows 11. On Linux and macOS the engine looks for DejaVu, Liberation
 
 ## How it works
 
+- `00-first-scene/film.py` is the smallest complete scene, a donut in one commented file. Copy it to start your own.
 - `engine.py` draws the characters, adds the glow, moves the camera along a smooth path and writes the MP4. All episodes share it.
 - `01-black-hole/blackhole.py` holds the scene. For every frame it traces about a thousand light rays around the hole, then uses them to place each character where the eye would see it. The arch above the hole and the blue ring come out of that calculation. Nothing is drawn by hand.
+- `02-nokia/earth.py` and `phone.py` build the two worlds and the phone, `film.py` tells the story.
 - `01-black-hole/film.py` is the storyboard: camera keys, the planet and the timing. Start here if you want to change something.
 - `01-black-hole/score.py` synthesises the music from scratch and follows the same timing.
 
-Try changing `KEYS` in `film.py`. Each row is time, distance, height, angle, roll and lift.
+Try changing `KEYS` in `01-black-hole/film.py`. Each row is time, distance, height, angle, roll and lift.
 
 ## License
 
